@@ -1,0 +1,40 @@
+services:
+  windrose:
+    build: .
+    image: windrose-server:latest
+    container_name: windrose
+    # Host networking is strongly recommended: the game uses NAT punch-through
+    # / UPnP, which does not reliably traverse Docker's bridge network.
+    network_mode: host
+    # If you must use bridge networking, comment out network_mode above and
+    # uncomment the ports block below. For Direct IP mode (USE_DIRECT_CONNECTION=1)
+    # publish DIRECT_CONNECTION_PORT on both TCP and UDP.
+    # ports:
+    #   - "7777:7777/udp"
+    #   - "7777:7777/tcp"
+    restart: unless-stopped
+    stop_grace_period: 60s
+    environment:
+      SERVER_NAME: ${SERVER_NAME:-Windrose Server}
+      SERVER_PASSWORD: ${SERVER_PASSWORD:-}
+      INVITE_CODE: ${INVITE_CODE:-}
+      MAX_PLAYERS: ${MAX_PLAYERS:-4}
+      UPDATE_ON_START: ${UPDATE_ON_START:-1}
+      VALIDATE: ${VALIDATE:-0}
+      WINDROSE_BRANCH: ${WINDROSE_BRANCH:-public}
+      WINE_HEADLESS: ${WINE_HEADLESS:-1}
+      P2P_PROXY_ADDRESS: ${P2P_PROXY_ADDRESS:-127.0.0.1}
+      USER_SELECTED_REGION: ${USER_SELECTED_REGION:-}
+      USE_DIRECT_CONNECTION: ${USE_DIRECT_CONNECTION:-0}
+      DIRECT_CONNECTION_PORT: ${DIRECT_CONNECTION_PORT:-7777}
+      DIRECT_CONNECTION_PROXY_ADDRESS: ${DIRECT_CONNECTION_PROXY_ADDRESS:-0.0.0.0}
+      BACKUP_INTERVAL: ${BACKUP_INTERVAL:-0}
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}
+      AUTO_LOAD_BACKUP: ${AUTO_LOAD_BACKUP:-1}
+      STEAM_USER: ${STEAM_USER:-}
+      STEAM_PASSWORD: ${STEAM_PASSWORD:-}
+    volumes:
+      - windrose-data:/home/steam/windrose
+
+volumes:
+  windrose-data:

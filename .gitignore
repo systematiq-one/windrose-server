@@ -1,0 +1,29 @@
+# Claude working files (local only)
+.claude/
+CLAUDE.md
+
+# Local env
+.env
+.env.local
+.env.*.local
+
+# Local compose overrides
+docker-compose.override.yml
+
+# Local-only working directory
+WindowsServer/
+
+# Build artifacts
+*.tar
+*.tar.gz
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+# Editor noise
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

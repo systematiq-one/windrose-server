@@ -1,0 +1,21 @@
+# Copy to docker-compose.override.yml to apply local-only tweaks
+# (compose merges it automatically; kept out of git).
+
+services:
+  windrose:
+    # Example: mount a host path for easy access to configs / logs.
+    # volumes:
+    #   - ./data:/home/steam/windrose
+
+    # Example: bind specific UDP ports instead of host networking.
+    # network_mode: bridge
+    # ports:
+    #   - "7777:7777/udp"
+    #   - "7778:7778/udp"
+
+    # Example: pin memory / CPU limits.
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: "4.0"
+    #       memory: 6G
