@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Windrose game support
+    url: https://store.steampowered.com/app/3041230/Windrose/
+    about: Issues with the game itself (not this Docker image) belong on the Windrose Steam community forum.
+  - name: Official dedicated server guide
+    url: https://playwindrose.com/dedicated-server-guide/
+    about: Server configuration options, world tuning, and invite codes.
